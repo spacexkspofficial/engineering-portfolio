@@ -79,6 +79,42 @@
 .project-entry__gallery .figure__media { max-height: 440px; }
 .project-entry__gallery .figure__media img { object-fit: contain; }
 .project-entry__gallery .figure--portrait .figure__media { max-height: 420px; }
+.project-entry--showcase .project-entry__opening {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-areas: "copy image";
+  grid-template-rows: auto;
+  align-items: center;
+}
+.project-entry--showcase .project-entry__head > .kicker { color: var(--accent-ink); }
+.project-entry--showcase .project-entry__head h3 { font-size: clamp(2rem, 2.9vw, 2.35rem); }
+.figure__play { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--bg-sunk); color: var(--ink); cursor: pointer; }
+.figure__play:focus-visible { outline-offset: -4px; }
+.figure__play span {
+  position: absolute; bottom: 14px; left: 14px; display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border: 1px solid var(--rule-strong); border-radius: 3px;
+  background: rgba(7, 9, 13, .92); font: 500 .9rem/1.4 var(--sans);
+}
+.figure__play span::before { content: ""; border: 6px solid transparent; border-right: 0; border-left: 9px solid var(--accent); }
+.figure__play:hover span, .figure__play:focus-visible span { border-color: var(--accent); }
+.project-entry__download { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.project-entry__download small { color: var(--ink-2); font: .78rem/1.5 var(--mono); }
+.project-gallery { margin-top: clamp(32px, 5vw, 60px); padding-top: 24px; border-top: 1px solid var(--rule-strong); }
+.project-gallery__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 18px; }
+.project-entry .project-gallery__head h4 { font: 500 clamp(1.4rem, 2.3vw, 1.9rem)/1.2 var(--serif); margin: 0; }
+.project-gallery__tabs { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.project-gallery__tabs button {
+  padding: 8px 3px; min-height: 44px; border: none; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--ink-2); font: 500 .91rem/1.4 var(--sans); cursor: pointer;
+}
+.project-gallery__tabs button:hover { color: var(--ink); }
+.project-gallery__tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.project-gallery__pair:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.project-gallery__pair .figure__media { --figure-ratio: 1440 / 850; background: var(--bg-sunk); border: 1px solid var(--rule); }
+.project-gallery__pair .figure__media img { object-fit: contain; }
+.project-gallery__pair figcaption { color: var(--ink-2); font-size: 1rem; }
+.figure__title { display: block; color: var(--ink); font: 500 1.25rem/1.35 var(--serif); margin-bottom: 6px; }
+.figure__full { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-ink); font-size: .875rem; }
+.project-gallery__pair .figure__full { display: flex; width: fit-content; }
 .project-entry__files { margin-top: 32px; }
 .project-entry h4, .background-block h4 { font: 500 .78rem/1.5 var(--mono); color: var(--ink); }
 .project-entry__files > h4 { margin: 0 0 12px; }
@@ -139,6 +175,7 @@
   .mobile-intro__credit { margin-top: 16px; }
   .section-intro { padding-top: 52px; padding-bottom: 32px; }
   .project-entry__opening { grid-template-columns: 1fr; grid-template-areas: "copy" "image" "detail"; grid-template-rows: auto; gap: 26px; }
+  .project-entry--showcase .project-entry__opening { grid-template-columns: 1fr; grid-template-areas: "copy" "image"; }
   .project-entry__head { max-width: 740px; }
   .project-entry__hero .figure__media { max-height: 560px; }
   .project-entry__marker { gap: 14px; }
@@ -162,6 +199,9 @@
   .project-entry__highlights { font-size: .9rem; }
   .project-entry__actions .button { flex: 1 1 auto; font-size: .88rem; padding-inline: 12px; }
   .project-entry__gallery { grid-template-columns: 1fr; }
+  .project-gallery__pair:not([hidden]) { grid-template-columns: 1fr; gap: 20px; }
+  .project-gallery__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; width: 100%; }
+  .project-gallery__tabs button { text-align: left; }
   .project-entry__hero .figure__media { max-height: 420px; }
   .project-entry__gallery .figure__media { max-height: 400px; }
   .project-entry__files .file-list { grid-template-columns: 1fr; }

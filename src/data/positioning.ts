@@ -25,6 +25,7 @@ export const ENGINEERING_EVIDENCE = [
 ] as const;
 
 export const CAPABILITY_LINKS = [
+  { label: "Avionics integration & test", projectId: "contact-record" },
   { label: "CAD, fabrication & structural FEA", projectId: "cubesat-structures" },
   { label: "System-level UAV assessment", projectId: "boundary-uav-assessment" },
   { label: "Sensor calibration & test", projectId: "mae-106-autonomous" },

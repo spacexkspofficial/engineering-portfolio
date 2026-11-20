@@ -4,9 +4,10 @@ import { Figure } from "../ui/Figure";
 import { FileList } from "../ui/FileList";
 import { RouterLink } from "../ui/RouterLink";
 import { EngineeringOverview } from "./EngineeringOverview";
+import { ProjectGallery } from "./ProjectGallery";
 
-// Bring the live demo forward; keep every other record in its existing order.
-const projects = [...PROJECTS].sort((a, b) => Number(b.id === "aerolab-suite") - Number(a.id === "aerolab-suite"));
+const openingOrder: Record<string, number> = { "contact-record": 0, "aerolab-suite": 1 };
+const projects = [...PROJECTS].sort((a, b) => (openingOrder[a.id] ?? 2) - (openingOrder[b.id] ?? 2));
 
 const HIGHLIGHTS: Record<string, string[]> = {
   "cubesat-structures": ["Designed, printed and installed all 14 PLA mounts. Simplifying the overall fixture reduced the total purchase order by 30% versus V0.", "M3 standoffs: factor of safety 5 against yield by analysis. Hinge-plate static and modal FEA shown below."],
@@ -33,7 +34,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
   const notes = project.sections.filter((s) => s.paragraphs?.length || s.list?.length);
 
   return (
-    <article className={`project-entry${hero ? "" : " project-entry--text"}`} id={`project-${project.id}`} data-project={project.short} data-project-index={index + 1} aria-labelledby={`title-${project.id}`}>
+    <article className={`project-entry${hero ? "" : " project-entry--text"}${project.galleryTitle ? " project-entry--showcase" : ""}`} id={`project-${project.id}`} data-project={project.short} data-project-index={index + 1} aria-labelledby={`title-${project.id}`}>
       <div className="wrap">
         <div className="project-entry__marker">
           <span className="project-entry__number">{String(index + 1).padStart(2, "0")} <span>/ {String(projects.length).padStart(2, "0")}</span></span>
@@ -51,20 +52,27 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
             {project.links?.length ? (
               <div className="project-entry__actions">
                 {project.links.map((link) => (
-                  <a className="button button--primary" href={/^https?:/i.test(link.href) ? link.href : asset(link.href)} key={link.href}>
-                    {link.label.replace(/^Open (?=AeroLab|Apogee)/, "Run ")} <span aria-hidden="true">↗</span>
-                  </a>
+                  link.download ? (
+                    <div className="project-entry__download" key={link.href}>
+                      <a className="button button--primary" href={asset(link.href)} download>{link.label}</a>
+                      <small>{link.note}</small>
+                    </div>
+                  ) : (
+                    <a className="button button--primary" href={/^https?:/i.test(link.href) ? link.href : asset(link.href)} key={link.href}>
+                      {link.label.replace(/^Open (?=AeroLab|Apogee)/, "Run ")} <span aria-hidden="true">↗</span>
+                    </a>
+                  )
                 ))}
               </div>
             ) : null}
           </header>
           {hero && <Figure figure={hero} className="project-entry__hero" />}
-          <div className="project-entry__takeaways">
+          {(HIGHLIGHTS[project.id] || status.length > 0) && <div className="project-entry__takeaways">
             {HIGHLIGHTS[project.id] && <ul className="project-entry__highlights">{HIGHLIGHTS[project.id].map((text) => <li key={text}>{text}</li>)}</ul>}
             {status.length > 0 && <p className="project-entry__status">{status.map((s) => s.value).join(". ")}</p>}
-          </div>
+          </div>}
         </div>
-        {remaining.length > 0 && (
+        {project.galleryTitle ? <ProjectGallery project={project} /> : remaining.length > 0 && (
           <div className="project-entry__gallery" aria-label={`More figures from ${project.short}`}>
             {remaining.map((figure) => <Figure figure={figure} key={figure.src} />)}
           </div>

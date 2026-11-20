@@ -3,12 +3,16 @@
 // the record, not an afterthought. IDs remain stable links (#/projects/<id>) and
 // legacy links (#/projects?id=<id>) redirect to them.
 
+import { contactRecord } from "./contactRecord";
+
 export type ProjectGroup = "engineering" | "course" | "software" | "hands-on" | "archive";
 
 export interface Figure {
   kind: "image" | "video";
   src: string;
   poster?: string;
+  playLabel?: string;
+  title?: string;
   alt: string;
   caption: string;
   width: number;
@@ -24,6 +28,7 @@ export interface FileLink {
   href: string;
   type: "PDF" | "DOCX" | "PPTX" | "MATLAB" | "Notebook" | "Video" | "App" | "Repository" | "Image";
   note?: string;
+  download?: boolean;
 }
 
 export interface Section {
@@ -49,6 +54,8 @@ export interface Project {
   facts: { label: string; value: string }[];
   sections: Section[];
   figures: Figure[];
+  /** Group gallery images by the figure lists in the project sections. */
+  galleryTitle?: string;
   files?: FileLink[];
   links?: FileLink[];
   /** Figure used as the thumbnail in indexes. */
@@ -59,6 +66,7 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  contactRecord,
   {
     id: "cubesat-structures",
     title: "FlatSat V1 and CubeSat structures",

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Figure as FigureData } from "../../data/projects";
 import { asset } from "../../utils/assets";
 
@@ -8,9 +9,11 @@ interface FigureProps {
   eager?: boolean;
   /** Override the caption, e.g. to show a shorter one in an index. */
   caption?: string | null;
+  expandable?: boolean;
 }
 
-export function Figure({ figure, className = "", eager = false, caption }: FigureProps) {
+export function Figure({ figure, className = "", eager = false, caption, expandable = false }: FigureProps) {
+  const [playRequested, setPlayRequested] = useState(false);
   const text = caption === undefined ? figure.caption : caption;
   const ratio = figure.height / figure.width;
   const portrait = ratio > 1.15;
@@ -26,11 +29,18 @@ export function Figure({ figure, className = "", eager = false, caption }: Figur
     .join(" ");
   return (
     <figure className={classes}>
-      <div className="figure__media" style={{ aspectRatio: `${figure.width} / ${figure.height}` }}>
-        {figure.kind === "video" ? (
+      <div className="figure__media" style={{ aspectRatio: `var(--figure-ratio, ${figure.width} / ${figure.height})` }}>
+        {figure.kind === "video" && figure.playLabel && figure.poster && !playRequested ? (
+          <button className="figure__play" type="button" onClick={() => setPlayRequested(true)}>
+            <img src={asset(figure.poster)} alt="" width={figure.width} height={figure.height} loading={eager ? "eager" : "lazy"} />
+            <span>{figure.playLabel}</span>
+          </button>
+        ) : figure.kind === "video" ? (
           <video
             controls
             playsInline
+            autoPlay={playRequested}
+            autoFocus={playRequested}
             preload="none"
             poster={figure.poster ? asset(figure.poster) : undefined}
             width={figure.width}
@@ -51,7 +61,14 @@ export function Figure({ figure, className = "", eager = false, caption }: Figur
           />
         )}
       </div>
-      {text && <figcaption>{text}</figcaption>}
+      {(text || figure.title) && (
+        <figcaption>
+          {figure.title && <strong className="figure__title">{figure.title}</strong>}
+          {text}
+          {expandable && <a className="figure__full" href={asset(figure.src)} target="_blank" rel="noreferrer"
+            aria-label={`View full-size image of ${figure.title ?? figure.alt} (opens in a new tab)`}>View full-size image</a>}
+        </figcaption>
+      )}
     </figure>
   );
 }
