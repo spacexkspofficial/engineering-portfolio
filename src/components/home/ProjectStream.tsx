@@ -12,6 +12,7 @@ const HIGHLIGHTS: Record<string, string[]> = {
   "cubesat-structures": ["Designed, printed and installed all 14 PLA mounts. Simplifying the overall fixture reduced the total purchase order by 30% versus V0.", "M3 standoffs: factor of safety 5 against yield by analysis. Hinge-plate static and modal FEA shown below."],
   "boundary-uav-assessment": ["Mass and power budgets, load paths, thrust, propeller performance and flight envelope.", "SOLIDWORKS, ANSYS and COMSOL; findings presented to nontechnical managers. Vehicle details and results are under NDA."],
   "aerolab-suite": ["2D: live flow, pressure, lift/drag and boundary-layer estimates. 3D: vortex-lattice aircraft analysis, rocket stability and re-entry trajectories.", "Built with JavaScript + WebGL 2. Runs entirely in your browser; no install or account."],
+  "apogee-propulsion-lab": ["Change cycle, propellant, chamber pressure and nozzle, then sweep altitude from sea level to 120 km: thrust, Isp, T/W, expansion state and ideal stage Δv update live.", "16 real engines, from Merlin 1D to NSTAR, fitted to published thrust and Isp and held within 2% (Raptor 2: 3%) by automated checks. JavaScript + Three.js; runs in your browser."],
   "mae-106-autonomous": ["Calibrated the magnetometer and characterized servo accuracy, noise and drift using MATLAB and Arduino.", "Duty-cycle and hinge-height sweeps informed the team's settings; the robot met its 3 ft → 90° turn → 3 ft requirement. Teammates owned mechanical, controls and electrical design."],
   "mae-146-didymos": ["Wrote orbital conversions, Kepler propagation and a universal-variable Lambert solver; searched 16,290 transfers.", "The grid minimum lies at the search boundary; a wider window could find lower values. No launch-vehicle or arrival constraints were modeled."],
   "extrakpak-drone": ["Worked through requirements, architecture, thrust-to-weight estimates, FAA/OSHA constraints and user risk.", "Proposed six-motor, roughly 2 m carbon-fiber vehicle: 200 kg payload and hour-long endurance targets, with four compliant grappling arms."],
@@ -51,7 +52,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
               <div className="project-entry__actions">
                 {project.links.map((link) => (
                   <a className="button button--primary" href={/^https?:/i.test(link.href) ? link.href : asset(link.href)} key={link.href}>
-                    {link.label.replace("Open AeroLab", "Run AeroLab")} <span aria-hidden="true">↗</span>
+                    {link.label.replace(/^Open (?=AeroLab|Apogee)/, "Run ")} <span aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>

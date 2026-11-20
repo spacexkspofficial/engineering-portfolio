@@ -490,6 +490,67 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "apogee-propulsion-lab",
+    title: "Apogee: rocket engine design lab",
+    short: "Apogee propulsion lab",
+    group: "software",
+    context: "Personal project, browser-based propulsion tool",
+    period: "Oct 2026",
+    sortKey: "2026-10",
+    cover: 0,
+    teaser: "A browser rocket-engine design lab: 33 presets, a quasi-1D nozzle model and 16 real engines fitted to published figures.",
+    summary:
+      "An interactive rocket-engine design lab that runs in the browser. Pick an architecture, from liquid cycles to solids, hybrids, nuclear thermal and electric thrusters, then change pressure, propellant and nozzle and see thrust and specific impulse respond from sea level to vacuum.",
+    facts: [
+      { label: "Built with", value: "JavaScript, Three.js (WebGL); a single self-contained HTML file" },
+      { label: "Methods", value: "Quasi-1D choked-nozzle flow, Summerfield-type separation criterion, layered standard atmosphere, power-limited electric thrust, ideal rocket equation" },
+      { label: "Status", value: "Live. Educational model; flight-engine presets are fitted to published figures, not independently validated" },
+    ],
+    sections: [
+      {
+        heading: "What it does",
+        list: [
+          "17 concept presets: full-flow, fuel-rich and oxidizer-rich staged combustion, gas generator, expander, pressure-fed, electric-pump and aerospike liquids, plus solid, hybrid, cold-gas, monopropellant, nuclear thermal and four electric thrusters.",
+          "16 flight-engine presets, from Merlin 1D and RS-25 to the F-1, NERVA XE Prime and the NSTAR ion engine. A published-reference card compares the current design with the engine's published thrust, specific impulse and dry mass, and links the source.",
+          "An altitude sweep from sea level to 120 km with live thrust, Isp and thrust-to-weight curves, an operating-point readout (over- or underexpanded, separated flow) and an optional ideal stage Δv estimate.",
+          "A 3D engine generated from the design, with a section cutaway, illustrative flow tracers and an exhaust plume that necks into shock cells when overexpanded and widens toward vacuum.",
+          "Exports the design as JSON, an altitude sweep as CSV and the 3D view as PNG. Runs offline, with no account.",
+        ],
+        figures: [0],
+      },
+      {
+        heading: "How the model works",
+        paragraphs: [
+          "Thermal engines use an ideal-gas, quasi-one-dimensional choked nozzle: the supersonic area–Mach relation gives exit pressure and velocity, and thrust is F = ṁ·ve + (pe − pa)·Ae. When the wall pressure near the exit drops below 35% of ambient, the flow is taken to separate there; bells, whose contour holds wall pressure up, use 14%, so the RS-25 and Vulcain 2 run attached at sea level as the real engines do. Electric thrusters are power-limited: F = 2ηP / (Isp·g₀).",
+          "Each flight preset keeps its published chamber pressure, expansion ratio and mixture ratio. An equivalent throat diameter, a performance factor and a contour factor are then fitted by least squares to the published sea-level and vacuum figures, so the throat is a model equivalent, not necessarily the real one.",
+        ],
+      },
+      {
+        heading: "Checks",
+        paragraphs: [
+          "An automated suite runs more than 280,000 assertions across 1,456 operating points: every preset at every parameter limit, standard-atmosphere reference pressures, unit consistency, thrust and Isp that never fall as altitude rises (with no step at the separation transition), electric power balance, stage mass accounting and malformed inputs. Every flight preset must stay within 2% of its published figures, or 3% for Raptor 2, whose published numbers don't come from one operating point.",
+        ],
+      },
+      {
+        heading: "Limits",
+        paragraphs: [
+          "It is a steady-state teaching model. Gas properties are constant per propellant, with no chemical equilibrium; cycle, cooling and contour choices apply illustrative loss factors; and engine mass is a heuristic scaled to published dry mass, not a structural design. The plume and tracers are qualitative, not CFD, and Δv ignores gravity loss, drag and trajectory. Some published inputs are approximate, and the in-app notes say which.",
+        ],
+      },
+    ],
+    figures: [
+      {
+        kind: "image",
+        src: "assets/media/apogee/apogee-rs25-workspace.jpg",
+        alt: "Apogee workspace with the RS-25 preset: design controls on the left, a 3D render of the engine and its bell nozzle with a faint exhaust plume in the center, and thrust, specific impulse and a table of published versus modeled figures on the right.",
+        caption: "The RS-25 preset at sea level: 1,842 kN and 364 s against the published 1,860 kN and 366 s, and within 1.1% on every figure in the reference card.",
+        width: 1440,
+        height: 1000,
+      },
+    ],
+    links: [{ label: "Open Apogee", href: "apogee/", type: "App" }],
+  },
+  {
     id: "extrakpak-drone",
     title: "ExtrakPak: heavy-lift recovery UAV proposal",
     short: "Recovery UAV proposal",
