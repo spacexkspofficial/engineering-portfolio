@@ -24,6 +24,7 @@ Contact: LinkedIn, https://www.linkedin.com/in/alexamadeoranch/
 - [Contact Record 0.5.3](https://alexengineer.net/#/projects/contact-record) is an offline Windows avionics bench game Alexander used to prepare for integration and test interviews. The project includes a 3D hardware tour, a simulated test record and the Windows download.
 - [Autonomous robot](https://alexengineer.net/#/projects/mae-106-autonomous): experimental lead on a four-person MAE 106 team (sensor calibration, duty-cycle and hinge-height sweeps).
 - [Mission to Didymos](https://alexengineer.net/#/projects/mae-146-didymos): MATLAB Lambert-transfer search; 20.028 km/s for the assigned dates versus a 7.873 km/s grid minimum. Preliminary course analysis.
+- [Aircraft drag and performance calculator](https://alexengineer.net/#/projects/mae-158-drag-performance): MAE 158 course analysis of drag across five flight phases, with a peak cruise lift-to-drag ratio of 17.71 at 576 ft/s.
 - [AeroLab 2D](https://alexengineer.net/aerolab/) and [AeroLab 3D](https://alexengineer.net/aerolab-3d/): browser aerodynamics tools for learning; outputs are estimates.
 - All projects appear on the homepage with their figures, files and inline technical notes. Other entries include the recovery-UAV proposal (concept only), lunar ice impact study, PD controller design, EXOHUNT (TESS transit search; unvetted candidates, not discoveries), read-only OBD-II dashboard, vehicle work and coursework.
 
