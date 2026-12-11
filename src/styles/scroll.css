@@ -147,6 +147,9 @@
 .background-block li { margin-top: 10px; }
 .background-block li::marker { color: var(--accent); }
 .background-block li > .note { display: block; margin-top: 3px; font-size: .78rem; }
+.honor-certificate { margin-top: 5px; border: 0; }
+.honor-certificate .inline-notes__body { padding-bottom: 0; }
+.honor-certificate .figure__full { display: flex; width: fit-content; }
 .credential-group + .credential-group { margin-top: 26px; }
 .credential-group > h4 { color: var(--accent); margin: 0; }
 .skill-list { display: grid; gap: 20px; }

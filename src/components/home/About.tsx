@@ -1,6 +1,7 @@
 import { asset } from "../../utils/assets";
 import { CERTIFICATIONS, EDUCATION, HONORS, SKILLS, PERSON } from "../../data/profile";
 import { formatMonth } from "../../utils/format";
+import { Figure } from "../ui/Figure";
 
 export function About() {
   return (
@@ -46,7 +47,21 @@ export function About() {
           <p className="background-block__lead">{EDUCATION.school}</p>
           <p>{EDUCATION.degree}<br />{EDUCATION.minor}</p>
           <p className="note">{EDUCATION.gpaLabel}: {EDUCATION.gpa} · {EDUCATION.status}<br />{PERSON.workAuthorization} · Full-time from {PERSON.availableFrom}</p>
-          <ul>{EDUCATION.honors.map((h) => <li key={h}>{h}</li>)}</ul>
+          <ul>
+            {EDUCATION.honors.map((honor) => (
+              <li key={honor.text}>
+                {honor.text}
+                {"certificate" in honor && (
+                  <details className="inline-notes honor-certificate">
+                    <summary>View membership certificate <span aria-hidden="true">+</span></summary>
+                    <div className="inline-notes__body">
+                      <Figure figure={honor.certificate} expandable />
+                    </div>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
           <details className="inline-notes"><summary>Coursework & earlier education <span aria-hidden="true">+</span></summary><div className="inline-notes__body prose">
             <p>{EDUCATION.coursework.join(" · ")}</p>
             <h4>{EDUCATION.highSchool.school}</h4><p>{EDUCATION.highSchool.detail}</p><p>{EDUCATION.highSchool.honors.join(" · ")}</p>

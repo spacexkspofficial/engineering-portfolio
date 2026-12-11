@@ -337,8 +337,18 @@ export const EDUCATION = {
     "CubeSat I–III",
   ],
   honors: [
-    "Dean's Honor List, multiple quarters",
-    "Sigma Gamma Tau, national aerospace engineering honor society (initiation in progress)",
+    { text: "Dean's Honor List, multiple quarters" },
+    {
+      text: "Sigma Gamma Tau (national honor society in aerospace engineering), UC Irvine chapter member since December 2026",
+      certificate: {
+        kind: "image",
+        src: "assets/images/sigma-gamma-tau-uci-public-preview.jpg",
+        alt: "Sigma Gamma Tau membership certificate for Alexander Amadeo-Ranch with signatures withheld.",
+        caption: "UC Irvine · December 1, 2026",
+        width: 1150,
+        height: 882,
+      },
+    },
   ],
   highSchool: {
     school: "Monte Vista High School",

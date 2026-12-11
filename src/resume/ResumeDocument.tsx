@@ -54,7 +54,7 @@ function Education({ variant }: { variant: ResumeVariant }) {
           <span className="r-title">{EDUCATION.degree}</span>
           <span className="r-date">
             GPA {EDUCATION.gpa}
-            {variant === "engineering" ? ` · ${EDUCATION.honors[0].split(",")[0]}` : ""}
+            {variant === "engineering" ? ` · ${EDUCATION.honors[0].text.split(",")[0]}` : ""}
           </span>
         </div>
         <p className="r-text">
@@ -66,7 +66,7 @@ function Education({ variant }: { variant: ResumeVariant }) {
         </p>
         {variant === "full" && (
           <p className="r-text">
-            <span className="r-label">Honors:</span> {EDUCATION.honors.join("; ")}.
+            <span className="r-label">Honors:</span> {EDUCATION.honors.map((honor) => honor.text).join("; ")}.
           </p>
         )}
       </article>
