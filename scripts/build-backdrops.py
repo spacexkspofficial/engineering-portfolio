@@ -32,7 +32,7 @@ BASE = np.array([7, 9, 13], dtype=np.float32) / 255
 PEAK = np.array([92, 99, 112], dtype=np.float32) / 255
 # Highlight roll-off (luma, 0-1 sRGB): untouched below KNEE, never above CAP.
 KNEE = 0.11
-CAP = 0.2
+CAP = 0.19
 
 
 @dataclass
