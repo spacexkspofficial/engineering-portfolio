@@ -29,7 +29,11 @@ export function SiteFooter() {
         </ul>
         <p className="site-footer__note">
           © 2026 {PERSON.name}. Home-page background: Earth footage and a third-party CubeSat CAD model, used for
-          illustration; neither is my work. Hosted on GitHub Pages; no analytics or cookies.
+          illustration; neither is my work. Section backgrounds are my own photos and renders plus public-domain
+          NASA photos, used for illustration only; the NASA photos do not show hardware I worked on (NASA/Bill Ingalls,
+          Joel Kowsky, Ben Smegelsky, Mike Guinto, Quentin Schwinn, Ken Ulbrich, Reid Wiseman and Butch Wilmore; NACA;
+          the Artemis II and ISS crews). Hosted on GitHub
+          Pages; no analytics or cookies.
         </p>
       </div>
     </footer>

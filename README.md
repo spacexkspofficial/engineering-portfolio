@@ -146,6 +146,29 @@ third-party CAD model; the site credits it as illustration, not Alexander's desi
 Contact: LinkedIn is the only public point of contact. Email and phone are
 intentionally absent from the site, its metadata and the published resumes.
 
+## Section backdrops
+
+Below the hero, `src/components/home/SectionBackdrop.tsx` keeps one sticky,
+full-screen frame behind the page body. When a section's top crosses 80% of the
+viewport height, its image crossfades in over the previous one: the new layer
+fades in on top, the old one stays until the new one is opaque, so it never dips
+to black. Images load ahead of the scroll position and are decoded before they
+fade in; the rest load once the page is idle.
+
+- `src/data/backdrops.ts`: every image's subject, source, licence and credit,
+  plus which section and project uses which image.
+- `scripts/build-backdrops.py`: bakes blur, darkening and the shared palette
+  into WebP files (16:10 desktop, 9:16 portrait, 4–25 KB each) in
+  `public/assets/media/backdrop/`, so only opacity animates in the browser.
+  NASA originals are kept in `source-assets/backdrops/` (local, not deployed).
+  Run `python scripts/build-backdrops.py [keys…]` (Pillow + NumPy).
+- `src/styles/backdrop.css`: frame, scrim and translucent project bands.
+
+Reduced motion shows one still image at the top of the page body, with no
+crossfades. Save-Data skips the images. Own photos and renders come first;
+elsewhere, public-domain NASA photos are used only as illustration, and the
+footer says they do not show hardware Alexander worked on.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on every

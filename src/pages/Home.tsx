@@ -4,6 +4,7 @@ import { ExperienceSummary } from "../components/home/ExperienceSummary";
 import { Hero } from "../components/home/Hero";
 import { MobileHero, MobileIntroduction } from "../components/home/MobileHero";
 import { ProjectStream } from "../components/home/ProjectStream";
+import { SectionBackdrop } from "../components/home/SectionBackdrop";
 import { SceneBackground } from "../components/three/SceneBackground";
 import { MOBILE_QUERY, useMediaQuery } from "../utils/motion";
 
@@ -13,7 +14,8 @@ export function Home() {
     <>
       <SceneBackground mobile={mobile} />
       {mobile ? <MobileHero /> : <Hero />}
-      <div className="page-body">
+      <div className="page-body page-body--backdrop">
+        <SectionBackdrop />
         {mobile && <MobileIntroduction />}
         <ProjectStream />
         <ExperienceSummary />

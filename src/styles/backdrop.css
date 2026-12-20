@@ -1,0 +1,125 @@
+/* Home-page section backdrop (SectionBackdrop.tsx). One sticky frame behind the
+   page body; images are pre-blurred and toned, so only opacity animates. */
+
+:root {
+  --backdrop-fade: 1s; /* keep in sync with FADE_MS */
+}
+
+/* The backdrop paints the page colour, so the body itself can be clear. */
+.page-body--backdrop {
+  background: transparent;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.backdrop__frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100%;
+  overflow: hidden;
+  contain: layout paint;
+  /* The continuous base: a faint lift low in the frame, like a dim horizon. */
+  background:
+    radial-gradient(130% 75% at 62% 118%, rgba(30, 40, 56, 0.42), rgba(30, 40, 56, 0) 70%),
+    var(--bg);
+}
+
+@supports (height: 100lvh) {
+  .backdrop__frame {
+    height: 100lvh;
+  }
+}
+
+.backdrop__layers {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.backdrop__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--backdrop-fade) cubic-bezier(0.45, 0, 0.25, 1);
+  will-change: opacity;
+}
+
+.backdrop__layer.is-on {
+  opacity: 1;
+}
+
+.backdrop.is-instant .backdrop__layer {
+  transition: none;
+}
+
+/* Legibility: darker under the header and toward the bottom edge. */
+.backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 9, 13, 0.62) 0%,
+    rgba(7, 9, 13, 0.2) 16%,
+    rgba(7, 9, 13, 0.14) 50%,
+    rgba(7, 9, 13, 0.3) 82%,
+    rgba(7, 9, 13, 0.6) 100%
+  );
+}
+
+/* Project bands keep their alternating rhythm, now as tints over the backdrop. */
+.page-body--backdrop .project-entry {
+  background: rgba(7, 9, 13, 0.2);
+}
+
+.page-body--backdrop .project-entry:nth-of-type(even) {
+  background: rgba(13, 17, 24, 0.46);
+}
+
+/* Phones: text runs the full width, so the image sits further back. */
+@media (max-width: 720px) {
+  .backdrop__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 9, 13, 0.7) 0%,
+      rgba(7, 9, 13, 0.36) 18%,
+      rgba(7, 9, 13, 0.32) 50%,
+      rgba(7, 9, 13, 0.42) 82%,
+      rgba(7, 9, 13, 0.7) 100%
+    );
+  }
+}
+
+/* Reduced motion: one still image at the top of the page body that scrolls
+   away with the content and fades into the page colour. No crossfades. */
+.backdrop--still .backdrop__frame {
+  position: absolute;
+  inset: 0 0 auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+}
+
+.backdrop--still .backdrop__layer {
+  transition: none;
+}
+
+@media print {
+  .backdrop {
+    display: none;
+  }
+
+  .page-body--backdrop .project-entry,
+  .page-body--backdrop .project-entry:nth-of-type(even) {
+    background: white;
+  }
+}
